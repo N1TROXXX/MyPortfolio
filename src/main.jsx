@@ -1,1 +1,1 @@
-import React from 'react'; import ReactDOM from 'react-dom'; import IndexPage from './pages/index'; ReactDOM.render(<IndexPage location={window.location}/>,document.getElementById('app'));
+import React from 'react'; import ReactDOM from 'react-dom'; import './studio.css'; import Studio from './studio'; ReactDOM.render(<Studio/>,document.getElementById('app'));
