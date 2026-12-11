@@ -1,0 +1,1 @@
+import React from 'react'; export const Link=({to,children,...props})=><a href={to} {...props}>{children}</a>; export const graphql=()=>null; export const useStaticQuery=()=>({site:{siteMetadata:{defaultTitle:'Lasha Alkhazishvili — Portfolio',defaultDescription:'Personal portfolio',siteUrl:'https://alkhazishvili.com',defaultImage:'/og.png',twitterUsername:'@alkhazishvili2'}}});
