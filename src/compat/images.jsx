@@ -1,0 +1,1 @@
+import React from 'react'; import portrait from '../images/me.jpg'; export const StaticImage=({src,alt,className})=><img src={portrait} alt={alt} className={className} style={{display:'block',maxWidth:'100%'}}/>; export const GatsbyImage=({image,alt,className})=><img src={image} alt={alt} className={className} style={{display:'block',width:'100%'}}/>; export const getImage=x=>x;
