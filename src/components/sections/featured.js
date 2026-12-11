@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { useStaticQuery, graphql } from 'gatsby';
+import cover0 from '../../../content/featured/HemmaHarmoni/hemmaharmoni.png';
+import cover1 from '../../../content/featured/Telavi/telavi.png';
+import cover2 from '../../../content/featured/KhalaWinery/khalawinery.png';
+
 import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
 import sr from '@utils/sr';
@@ -317,34 +320,7 @@ const StyledHeading = styled.h2`
 `;
 
 const Featured = () => {
-  const data = useStaticQuery(graphql`
-    {
-      featured: allMarkdownRemark(
-        filter: { fileAbsolutePath: { regex: "/content/featured/" } }
-        sort: { fields: [frontmatter___date], order: ASC }
-      ) {
-        edges {
-          node {
-            frontmatter {
-              title
-              cover {
-                childImageSharp {
-                  gatsbyImageData(width: 700, placeholder: BLURRED, formats: [AUTO, WEBP, AVIF])
-                }
-              }
-              tech
-              github
-              external
-              cta
-            }
-            html
-          }
-        }
-      }
-    }
-  `);
-
-  const featuredProjects = data.featured.edges.filter(({ node }) => node);
+  const featuredProjects = [{node:{frontmatter:{...{"title":"HemmaHarmoni","external":"https://flytt.vercel.app/","github":"https://github.com/n1troxxx","tech":["HTML","Javascript","CSS"]},cover:cover0},html:"<p>A professional cleaning company website, built with HTML, CSS, and JavaScript, featuring a clean, responsive design to showcase services and provide a seamless user experience.</p>"}},{node:{frontmatter:{...{"title":"Restaurant Telavi","external":"https://restaurant-telavi.vercel.app/","github":"https://github.com/n1troxxx","tech":["HTML","CSS","JavaScript","PHP"]},cover:cover1},html:"<p>A stylish and responsive restaurant website showcasing a diverse menu, elegant design, and user-friendly navigation, built with modern web technologies for a seamless dining experience.</p>"}},{node:{frontmatter:{...{"title":"Khala Winery 2024","external":"https://www.alkhazishvili.com","cta":"https://www.alkhazishvili.com","tech":["Wordpress","PHP"]},cover:cover2},html:"<p>A beautifully crafted WordPress website dedicated to wine-making, featuring elegant design, rich visuals, and intuitive navigation. It highlights the art of winemaking with sections for vineyard history, wine collections, tasting events, and online purchasing, all optimized for responsiveness and SEO.</p>"}}];
   const revealTitle = useRef(null);
   const revealProjects = useRef([]);
   const prefersReducedMotion = usePrefersReducedMotion();
