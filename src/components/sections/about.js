@@ -22,7 +22,7 @@ const StyledAboutSection = styled.section`
 const StyledText = styled.div`
   ul.skills-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-gap: 10px;
     padding: 0;
     margin: 30px 0 0 0;
@@ -34,7 +34,7 @@ const StyledText = styled.div`
       margin-bottom: 14px;
       padding-left: 30px;
       font-family: var(--font-mono);
-      font-size: 20x;
+      font-size: 16px;
       font-weight: 500;
       color: var(--blue);
       transition: all 0.3s ease;
@@ -42,7 +42,7 @@ const StyledText = styled.div`
       &:hover {
         color: var(--blue); /* Smooth color transition on hover */
         transform: translateY(-3px); /* Slight lift effect */
-        cursor: pointer;
+        cursor: default;
       }
 
       &:before {
@@ -152,7 +152,7 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, [prefersReducedMotion]);
 
-  const skills = ['JavaScript', 'TypeScript', 'Python', 'React', 'Tailwind CSS', 'WordPress', 'Next.js', 'Git'];
+  const skills = ['HTML & CSS', 'JavaScript', 'React', 'Gatsby', 'Tailwind CSS', 'WordPress', 'Git', 'Responsive Design'];
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
@@ -163,15 +163,11 @@ const About = () => {
           <div>
             <p>
   
-  Hello, I’m <strong>Lasha</strong>, a Front-End Developer with a passion for building interactive and user-friendly websites and applications.  
-  I specialize in using technologies like <strong>JavaScript</strong>, <strong>Python</strong>, and <strong>React</strong> to create engaging web experiences.  
-  I also have a strong foundation in back-end development and database management, which allows me to build full-stack solutions and optimize performance across the entire application.
+  Hello, I’m <strong>Lasha</strong>, a digital designer and developer based in Stockholm. I build responsive websites that combine visual design with practical front-end development.
 </p>
 
 <p>
-  My focus is on designing <strong>responsive</strong>, mobile-friendly interfaces that look great and function smoothly across all devices and screen sizes.  
-  What excites me most about web development is the constant learning and problem-solving.  
-  The ever-evolving nature of the field keeps me motivated, pushes me to refine my skills, and helps me stay updated with the latest technologies, frameworks, and best practices.
+  My focus is on clear layouts, thoughtful details and websites that work across devices. I enjoy turning ideas into real web experiences and improving them through hands-on learning.
 </p>
 
 
