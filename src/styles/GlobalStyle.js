@@ -448,6 +448,73 @@ const GlobalStyle = createGlobalStyle`
     html { scroll-behavior: auto; }
   }
 
+
+  /* Subtle interaction layer — preserve the original visual identity. */
+  #home h1 {
+    text-wrap: balance;
+  }
+  #home .highlight {
+    transition: background .3s ease, box-shadow .3s ease, color .3s ease;
+  }
+  #projects .project-image {
+    border-radius: 12px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  #projects .project-image a {
+    display: block;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  #projects .project-image .img {
+    transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .4s ease;
+  }
+  #projects .project-description {
+    border: 1px solid rgba(128, 128, 128, .15);
+    border-radius: 10px;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  #projects .project-title a {
+    transition: color .25s ease;
+  }
+  header nav a {
+    transition: color .25s ease, transform .25s ease;
+  }
+  #about .wrapper .img {
+    transition: transform .45s cubic-bezier(.2,.75,.25,1);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #projects .project-image:hover .img,
+    #projects .project-image:focus-within .img {
+      transform: scale(1.045);
+    }
+    #projects .project-description:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(0,0,0,.18);
+    }
+    #projects .project-title a:hover {
+      color: var(--blue);
+    }
+    #projects .project-links a:hover {
+      transform: translateY(-3px);
+    }
+    header nav a:hover {
+      transform: translateY(-2px);
+    }
+    #about .wrapper:hover .img {
+      transform: translate(-3px,-3px);
+    }
+    #contact a:hover {
+      transform: translateY(-3px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #home *, #projects *, #about *, #contact *, header nav * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
   ${TransitionStyles};
 
   ${PrismStyles};
