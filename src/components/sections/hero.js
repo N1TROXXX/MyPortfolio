@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 // Keyframes for animations
@@ -188,6 +188,13 @@ const ScrollButton = styled.button`
 `;
 
 const Hero = () => {
+  const heroRef = useRef(null);
+  const moveLight = e => {
+    if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    heroRef.current.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100) + '%');
+    heroRef.current.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100) + '%');
+  };
   // Scroll to About Section
   const scrollToAbout = () => {
     const aboutSection = document.getElementById('projects');
@@ -197,7 +204,9 @@ const Hero = () => {
   };
 
   return (
-    <StyledHeroSection id="home">
+    <StyledHeroSection id="home" ref={heroRef} onPointerMove={moveLight}>
+      <div className="hero-orbit" aria-hidden="true" />
+      <div className="hero-index">INDEPENDENT DESIGN &amp; DEVELOPMENT / STOCKHOLM</div>
       <HeroText>Hi, My Name is</HeroText>
       <HeroHeading>Lasha Alkhazishvili</HeroHeading>
       <HeroDescription>
@@ -211,6 +220,8 @@ const Hero = () => {
           <path d="M12 16.5l-6-6h12z" />
         </svg>
       </ScrollButton>
+      <a className="hero-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <div className="hero-bottom" aria-hidden="true">DESIGN · CODE · EXPERIENCE</div>
     </StyledHeroSection>
   );
 };
