@@ -76,10 +76,10 @@ const GlobalStyle = createGlobalStyle`
     -webkit-font-smoothing: antialiased;
     background-color: var(--navy);
     color: var(--slate);
-    font-weight: bold;
+    font-weight: 400;
     font-family: var(--font-mono);
     font-size: var(--fz-xl);
-    line-height: 1;
+    line-height: 1.6;
 
     @media (max-width: 480px) {
       font-size: var(--fz-lg);
@@ -148,6 +148,7 @@ const GlobalStyle = createGlobalStyle`
   section {
     margin: 0 auto;
     padding: 100px 0;
+    scroll-margin-top: 85px;
     max-width: 1000px;
 
     @media (max-width: 768px) {
@@ -441,6 +442,10 @@ const GlobalStyle = createGlobalStyle`
 
   .gatsby-image-outer-wrapper {
     height: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 
   ${TransitionStyles};
