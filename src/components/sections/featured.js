@@ -104,8 +104,9 @@ const StyledProject = styled.li`
       display: flex;
       flex-direction: column;
       justify-content: center;
-      height: 100%;
+      height: auto;
       grid-column: 1 / -1;
+      grid-row: 2;
       padding: 40px 40px 30px;
       z-index: 5;
     }
@@ -152,7 +153,8 @@ const StyledProject = styled.li`
     background-color: var(--light-navy);
     color: var(--light-slate);
     font-size: var(--fz-lg);
-     font-weight: bold;
+     font-weight: 400;
+    line-height: 1.6;
 
     @media (max-width: 768px) {
       padding: 20px 0;
@@ -243,7 +245,9 @@ const StyledProject = styled.li`
     @media (max-width: 768px) {
       grid-column: 1 / -1;
       height: 100%;
-      opacity: 0.25;
+      opacity: 1;
+      grid-row: 1;
+      height: auto;
     }
 
     a {
@@ -276,21 +280,24 @@ const StyledProject = styled.li`
         bottom: 0;
         z-index: 3;
         transition: var(--transition);
-        background-color: var(--navy);
-        mix-blend-mode: screen;
+        background-color: transparent;
+        pointer-events: none;
       }
     }
 
     .img {
       border-radius: var(--border-radius);
       mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
+      filter: none;
+      mix-blend-mode: normal;
 
       @media (max-width: 768px) {
         object-fit: cover;
         width: auto;
         height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
+        filter: none;
+        height: auto;
+        width: 100%;
       }
     }
   }
@@ -312,7 +319,8 @@ const StyledHeading = styled.h2`
     height: 2px;
     background-color: var(--blue); /* Customize the color */
     bottom: -5px; /* Gap beneath the text */
-    left: 385px;
+    left: 50%;
+    transform: translateX(-50%);
   }
 `;
 
@@ -384,7 +392,7 @@ const Featured = () => {
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 
-                    {tech.length && (
+                    {tech && tech.length > 0 && (
                       <ul className="project-tech-list">
                         {tech.map((tech, i) => (
                           <li key={i}>{tech}</li>
@@ -414,7 +422,7 @@ const Featured = () => {
 
                 <div className="project-image">
                   <a href={external ? external : github ? github : '#'}>
-                    <GatsbyImage image={image} alt={title} className="img" />
+                    {image && <GatsbyImage image={image} alt={title} className="img" />}
                   </a>
                 </div>
               </StyledProject>
