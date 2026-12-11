@@ -38,8 +38,9 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  padding: 0 20px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 100px 20px 70px;
   background: transparent;  /* No background */
   color: white;
   position: relative;
@@ -47,9 +48,12 @@ const StyledHeroSection = styled.section`
   font-family: 'Fira Sans', sans-serif;
   z-index: 1;
   overflow: hidden;
+  @media (prefers-reduced-motion: reduce) {
+    & * { animation: none !important; opacity: 1 !important; transition: none !important; }
+  }
 
   @media (max-width: 768px) {
-    padding: 0 10px;
+    padding: 100px 10px 60px;
   }
 `;
 
@@ -61,9 +65,9 @@ const HeroText = styled.p`
   letter-spacing: 2px;
   opacity: 0;
   animation: ${fadeIn} 1s forwards;
-  animation-delay: 0.5s;
+  animation-delay: 0.1s;
   text-transform: uppercase;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 25px rgba(255, 255, 255, 0.5); /* Glowing effect */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 24px rgba(255, 255, 255, 0.12); /* Glowing effect */
 
   @media (max-width: 768px) {
     font-size: clamp(16px, 3vw, 20px);
@@ -71,20 +75,22 @@ const HeroText = styled.p`
 `;
 
 const HeroHeading = styled.h1`
-  font-size: clamp(60px, 6vw, 90px);
+  font-size: clamp(40px, 6vw, 88px);
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
   color: white;
   margin: 20px 0;
-  letter-spacing: -2px;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
   text-transform: uppercase;
   opacity: 0;
   animation: ${scaleUp} 1s forwards;
-  animation-delay: 1s;
-  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 255, 255, 0.5); /* Soft glowing effect */
+  animation-delay: 0.25s;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 255, 255, 0.12); /* Soft glowing effect */
 
   @media (max-width: 768px) {
-    font-size: clamp(45px, 8vw, 75px);
+    font-size: clamp(30px, 7.5vw, 60px);
   }
 `;
 
@@ -95,7 +101,7 @@ const HeroDescription = styled.div`
   margin: 15px 0;
   opacity: 0;
   animation: ${fadeIn} 1s forwards;
-  animation-delay: 1.5s;
+  animation-delay: 0.4s;
 
   .highlight {
     position: relative;
@@ -108,7 +114,7 @@ const HeroDescription = styled.div`
     border-radius: 30px;
     border: 2px solid #3498db;  /* Blue border */
     margin: 0.5rem;
-    font-size: 1.2rem;
+    font-size: clamp(0.85rem, 2.5vw, 1.2rem);
     transition: all 0.3s ease;
     box-shadow: 0px 0px 15px rgba(52, 152, 219, 0.6);  /* Blue glow effect */
 
@@ -125,8 +131,8 @@ const HeroDescription = styled.div`
       left: -6px;
       right: -6px;
       bottom: -6px;
-      border-radius: 50%;
-      border: 2px solid #3498db;
+      border-radius: 30px;
+      border: 1px solid rgba(52, 152, 219, 0.35);
       z-index: -1;
       transition: all 0.3s ease;
     }
@@ -160,7 +166,7 @@ const ScrollButton = styled.button`
 
   opacity: 0;
   animation: ${fadeIn} 1s forwards, ${scaleUp} 1s forwards;
-  animation-delay: 2.0s; /* Delay it slightly after the rest */
+  animation-delay: 0.55s; /* Delay it slightly after the rest */
 
   &:hover {
     background: white;
@@ -184,7 +190,7 @@ const ScrollButton = styled.button`
 const Hero = () => {
   // Scroll to About Section
   const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
+    const aboutSection = document.getElementById('projects');
     if (aboutSection) {
       aboutSection.scrollIntoView({ behavior: 'smooth' });
     }
@@ -195,12 +201,12 @@ const Hero = () => {
       <HeroText>Hi, My Name is</HeroText>
       <HeroHeading>Lasha Alkhazishvili</HeroHeading>
       <HeroDescription>
-        I'm a <span className="highlight">Front-End</span> Developer based in Stockholm
+        <span className="highlight">Digital Designer &amp; Developer</span><br />Based in Stockholm
       </HeroDescription>
 
       {/* About Me Button */}
       <ScrollButton onClick={scrollToAbout}>
-        About Me
+        Explore my work
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
           <path d="M12 16.5l-6-6h12z" />
         </svg>
